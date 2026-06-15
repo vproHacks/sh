@@ -3,7 +3,7 @@ export function navigateToGui(): void {
   window.location.assign('/gui/');
 }
 
-export function navigateToTerminal(): void {
-  localStorage.setItem('vpro-mode', 'terminal');
+export function navigateToVim(): void {
+  localStorage.setItem('vpro-mode', 'vim');
   window.location.assign('/');
 }

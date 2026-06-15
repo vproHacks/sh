@@ -6,14 +6,14 @@ import rehypeHighlight from 'rehype-highlight';
 import type { Components } from 'react-markdown';
 import { sharedMarkdownComponents } from '@/components/markdownComponents';
 
-type Variant = 'terminal' | 'gui';
+type Variant = 'vim' | 'gui';
 
 interface MarkdownContentProps {
   content: string;
   variant?: Variant;
 }
 
-const terminalComponents: Components = {
+const vimComponents: Components = {
   ...sharedMarkdownComponents,
   h1: ({ children }) => <h1 className="text-accent">{children}</h1>,
   h2: ({ children }) => <h2 className="text-accent">{children}</h2>,
@@ -67,7 +67,7 @@ const guiComponents: Components = {
 };
 
 export function MarkdownContent({ content, variant = 'gui' }: MarkdownContentProps) {
-  const className = variant === 'terminal' ? 'prose-terminal' : 'prose-gui';
+  const className = variant === 'vim' ? 'prose-terminal' : 'prose-gui';
 
   return (
     <div className={className}>
@@ -86,7 +86,7 @@ export function MarkdownContent({ content, variant = 'gui' }: MarkdownContentPro
             },
           ],
         ]}
-        components={variant === 'terminal' ? terminalComponents : guiComponents}
+        components={variant === 'vim' ? vimComponents : guiComponents}
       >
         {content}
       </ReactMarkdown>

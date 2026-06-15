@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { Terminal } from '@/components/terminal/Terminal';
+import { Vim } from '@/components/vim/Vim';
 import { useDeviceMode } from '@/hooks/useDeviceMode';
 import { navigateToGui } from '@/lib/navigation';
 import type { PostsData } from '@/lib/posts-data';
@@ -35,5 +35,5 @@ export function HomeClient({ postsData }: HomeClientProps) {
     );
   }
 
-  return <Terminal postsData={postsData} />;
+  return <Vim postsData={postsData} />;
 }

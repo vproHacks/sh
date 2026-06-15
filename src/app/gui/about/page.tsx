@@ -20,28 +20,16 @@ export default function AboutPage() {
 
         <h2>Contact</h2>
         <p>
-          Email:{' '}
-          <a href={`mailto:${author.email}`} className="text-accent-2 underline">
-            {author.email}
-          </a>
+          Discord:{' '}
+          <span className="text-accent-2">@{author.discord}</span>
         </p>
         <p>Location: {author.location}</p>
 
         <h2>Links</h2>
         <ul>
           <li>
-            <a href={social.github} target="_blank" rel="noopener noreferrer">
-              GitHub
-            </a>
-          </li>
-          <li>
             <a href={social.twitter} target="_blank" rel="noopener noreferrer">
               Twitter
-            </a>
-          </li>
-          <li>
-            <a href={social.linkedin} target="_blank" rel="noopener noreferrer">
-              LinkedIn
             </a>
           </li>
         </ul>

@@ -5,7 +5,7 @@ tags: ["meta", "formatting", "test"]
 description: "A comprehensive test of every markdown feature supported on vpro.sh."
 ---
 
-This post exercises every markdown feature the blog supports. Use it to verify rendering in both terminal (`cat markdown-formatting-sweep`) and GUI modes.
+This post exercises every markdown feature the blog supports. Use it to verify rendering in both terminal (`cat markdown-formatting-sweep`) and GUI modes. I'm keeping this post up so you can appreciate the markdown rendering capabilities of this website (that I will probably not use).
 
 ## Headings
 

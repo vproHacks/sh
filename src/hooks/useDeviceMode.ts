@@ -2,15 +2,21 @@
 
 import { useCallback, useEffect, useState } from 'react';
 
-export type SiteMode = 'terminal' | 'gui';
+export type SiteMode = 'vim' | 'gui';
 
 const STORAGE_KEY = 'vpro-mode';
 
 function detectDefaultMode(): SiteMode {
-  if (typeof window === 'undefined') return 'terminal';
-  const coarse = window.matchMedia('(pointer: coarse)').matches;
-  const narrow = window.innerWidth < 768;
-  return coarse || narrow ? 'gui' : 'terminal';
+  return 'gui';
+}
+
+function resolveStoredMode(stored: string | null): SiteMode | null {
+  if (stored === 'gui' || stored === 'vim') return stored;
+  if (stored === 'terminal') {
+    localStorage.setItem(STORAGE_KEY, 'vim');
+    return 'vim';
+  }
+  return null;
 }
 
 export function useDeviceMode() {
@@ -18,8 +24,8 @@ export function useDeviceMode() {
   const [isDesktop, setIsDesktop] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(STORAGE_KEY) as SiteMode | null;
-    const initial = stored === 'terminal' || stored === 'gui' ? stored : detectDefaultMode();
+    const stored = resolveStoredMode(localStorage.getItem(STORAGE_KEY));
+    const initial = stored ?? detectDefaultMode();
     setModeState(initial);
 
     const checkDesktop = () => {
